@@ -46,7 +46,11 @@ const handleDelete = (index) => {
         const newData = { name, email, para};
         setData([...data, newData ]);
 
-        setModel(`Name: ${name} \n Email: ${email} \n Para: ${para} \n added successfully in task `);
+        setModel(`
+          <b>Name:</b> ${name} <br>
+          <b>Email:</b> ${email} <br>
+          <b>Para:</b> ${para} <br><br>
+          <b>added successfully in task</b> `);
         setShow(true);
 
         setTimeout(() => {
@@ -93,8 +97,8 @@ const handleDelete = (index) => {
           className="border-none outline-none border-b border-black rounded-[5px]"
            />
 
-           <div className="flex justify-center">
-              <button type="submit" className="text-center flex justify-self-center">Submit</button>
+           <div className="flex justify-center text-center">
+              <button type="submit" className="text-center flex justify-self-center bg-orange-100 p-2 rounded-lg">Submit</button>
            </div>
         </form>
 
@@ -243,8 +247,8 @@ const handleDelete = (index) => {
 
      {show && (
         <div className="fixed top-0 left-0 right-0 bottom-0 bg-black/50 z-[9999] flex justify-center items-center">
-          <div className="bg-white p-[20px] rounded-[10px] shadow-[0_0_15px_rgba(0,0,0,0.3)] w-[300px] text-center text-[14px] whitespace-pre-line">
-            {model}
+          <div className="bg-red-100 p-[20px] rounded-[10px] shadow-[0_0_15px_rgba(0,0,0,0.3)] w-[300px] text-center text-[14px] whitespace-pre-line">
+            <div dangerouslySetInnerHTML={{__html: model}} />
           </div>
         </div>
       )}
